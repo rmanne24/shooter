@@ -5,7 +5,7 @@ import { SharePage } from './pages/SharePage';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/editor/:id" element={<EditorPage />} />

@@ -29,7 +29,7 @@ export function ShareModal({ isOpen, sheet, onClose }: ShareModalProps) {
   if (!isOpen) return null;
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const shareResult = buildShareUrl(sheet, origin);
+  const shareResult = buildShareUrl(sheet, origin, import.meta.env.BASE_URL);
 
   const handleCopy = async () => {
     try {

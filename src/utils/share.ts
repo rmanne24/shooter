@@ -35,10 +35,16 @@ export function encodeCallSheetSnapshot(sheet: CallSheet): string {
   return bytesToBase64Url(bytes);
 }
 
-export function buildShareUrl(sheet: CallSheet, origin: string): ShareLinkResult {
+export function buildShareUrl(
+  sheet: CallSheet,
+  origin: string,
+  basePath = '/'
+): ShareLinkResult {
   const payload = encodeCallSheetSnapshot(sheet);
   const cleanOrigin = origin.replace(/\/+$/, '');
-  const url = `${cleanOrigin}/share/${encodeURIComponent(sheet.id)}?d=${payload}`;
+  const normalizedBase =
+    basePath === '/' ? '' : `/${basePath.replace(/^\/+|\/+$/g, '')}`;
+  const url = `${cleanOrigin}${normalizedBase}/share/${encodeURIComponent(sheet.id)}?d=${payload}`;
   return {
     url,
     length: url.length,
